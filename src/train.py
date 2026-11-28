@@ -158,6 +158,14 @@ def _save_yaml(obj, path: Path) -> None:
 # ---------------------------------------------------------------------------
 
 
+def jit_compile_setting(tcfg: dict, model_cfg: dict):
+    """jit_compile de configs/<modelo>.yaml si lo define; si no, el de train ("auto" por defecto).
+    "auto" deja que Keras use XLA en GPU; false lo desactiva (cci con ViT-B/16: XLA tardaba ~7 s por
+    paso frente a ~0,5 s sin XLA)."""
+    value = model_cfg.get("jit_compile", tcfg.get("jit_compile", "auto"))
+    return "auto" if value is None else value
+
+
 def accumulation_steps(tcfg: dict, model_cfg: dict) -> int:
     """gradient_accumulation_steps de configs/<modelo>.yaml si lo define; si no, el de train."""
     value = model_cfg.get("gradient_accumulation_steps", tcfg.get("gradient_accumulation_steps", 1))
@@ -295,10 +303,11 @@ def phase_callbacks(data, recorder: EpochRecorder, history_csv: Path, append: bo
     return cbs
 
 
-def compile_model(model, optimizer, n_classes: int) -> None:
+def compile_model(model, optimizer, n_classes: int, jit_compile="auto") -> None:
     """Entropía cruzada; métricas de train: accuracy y balanced_accuracy (acumuladas en la época)."""
     model.compile(
         optimizer=optimizer,
+        jit_compile=jit_compile,
         loss=keras.losses.SparseCategoricalCrossentropy(),
         metrics=[keras.metrics.SparseCategoricalAccuracy(name="accuracy"), SparseBalancedAccuracy(n_classes)],
     )
@@ -405,6 +414,7 @@ def run_training(
     set_seed(seed, deterministic=bool(tcfg.get("deterministic", False)))
 
     accum = accumulation_steps(tcfg, model_cfg)
+    jit = jit_compile_setting(tcfg, model_cfg)
     micro = D.micro_batch_size(int(tcfg["batch_size"]), accum)
     data = D.make_datasets(cfg, val_fold, seed, include_test=evaluate_test, sources=sources,
                            accumulation_steps=accum)
@@ -449,7 +459,7 @@ def run_training(
     t0 = time.perf_counter()
     if epochs_a > 0:
         compile_model(model, make_optimizer(wcfg.get("optimizer", "adamw"), float(wcfg["learning_rate"]),
-                                            hp["weight_decay"], exclude, accum), k)
+                                            hp["weight_decay"], exclude, accum), k, jit)
         log.info(f"{run_name} | Fase A: {epochs_a} épocas, backbone congelado")
         recorder_a = EpochRecorder("warmup", 0, epochs_a, run_name)
         model.fit(data.train, epochs=epochs_a, class_weight=cw, verbose=verbose,
@@ -468,7 +478,7 @@ def run_training(
         restore_best_weights=bool(es.get("restore_best_weights", True)), verbose=0,
     )
     lr = make_schedule(fcfg, hp["learning_rate"], decay_steps=epochs_b * steps)
-    compile_model(model, make_optimizer(fcfg.get("optimizer", "adamw"), lr, hp["weight_decay"], exclude, accum), k)
+    compile_model(model, make_optimizer(fcfg.get("optimizer", "adamw"), lr, hp["weight_decay"], exclude, accum), k, jit)
     log.info(f"{run_name} | Fase B: hasta {epochs_b} épocas, todo descongelado")
     recorder_b = EpochRecorder("finetune", epochs_a, epochs_b, run_name)
     t0 = time.perf_counter()
