@@ -45,3 +45,8 @@ outputs/archivo/**/*.npz
 # Resultados de pytest
 outputs/tests/
 .pytest_cache/
+
+# Archivo de resultados anteriores: los modelos exportados no se versionan,
+# igual que en artifacts/
+outputs/archivo/**/*.onnx
+outputs/archivo/**/*.npz
