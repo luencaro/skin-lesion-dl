@@ -141,6 +141,7 @@ train:
   resize_antialias: true          # filtro antialias al reducir (600x450 -> 224x224)
   batch_size: 32                  # lote efectivo de cada actualización del optimizador
   gradient_accumulation_steps: 1  # micro-lote del tf.data = batch_size / pasos; configs/<modelo>.yaml puede sobrescribirlo
+  jit_compile: auto               # XLA de Keras ("auto": sí en GPU); configs/<modelo>.yaml puede fijar false
   mixed_precision: true           # política mixed_float16; la salida softmax queda en float32
   deterministic: false            # true -> tf.config.experimental.enable_op_determinism()
   gpu_memory_growth: true
