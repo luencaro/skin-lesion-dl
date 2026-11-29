@@ -34,9 +34,9 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22              # mystmd 1.14 exige Node >= 22
       - name: Instalar MyST
-        run: npm install -g mystmd
+        run: npm install -g mystmd@1.14.0   # versión fija: una nueva puede cambiar los requisitos y romper el build
       - name: Construir HTML
         run: myst build --html
       - uses: actions/upload-pages-artifact@v3
