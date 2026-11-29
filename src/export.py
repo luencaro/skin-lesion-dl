@@ -206,6 +206,29 @@ def _onnx_tracing(model):
             layer.mean, layer.variance = mean, variance
 
 
+def _freeze_captured_inputs(proto, concrete_func, keep) -> list[str]:
+    """Convierte en constantes (initializers de ONNX) las entradas del grafo que tf2onnx deja sin
+    alimentar porque vienen de tensores eager capturados por el tf.function, no de variables (p. ej.
+    el tensor de posiciones de la incrustación de posición de ViT en keras_hub). Usa el mismo valor
+    capturado, con su forma y su tipo; el modelo no cambia. Devuelve los nombres congelados."""
+    import tensorflow as tf
+    from onnx import numpy_helper
+
+    n_args = len(tf.nest.flatten(concrete_func.structured_input_signature))
+    values = {ph.name: val for ph, val in zip(concrete_func.inputs[n_args:], concrete_func.captured_inputs)
+              if val.dtype != tf.resource}
+    frozen = []
+    for inp in list(proto.graph.input):
+        if inp.name in keep or inp.name.split(":")[0] in keep:
+            continue
+        if inp.name not in values:
+            raise ValueError(f"Entrada del grafo ONNX sin alimentar y sin valor capturado: {inp.name}")
+        proto.graph.initializer.append(numpy_helper.from_array(np.asarray(values[inp.name].numpy()), inp.name))
+        proto.graph.input.remove(inp)
+        frozen.append(inp.name)
+    return frozen
+
+
 def export_keras_model(model, path: str | Path, opset: int = 17) -> dict:
     """Convierte `model` (estructura de src/models/common.py) a ONNX con tf2onnx. Devuelve
     {"outputs": nombres, "cam": dict | None}."""
@@ -217,6 +240,9 @@ def export_keras_model(model, path: str | Path, opset: int = 17) -> dict:
     with _onnx_tracing(model):
         proto, _ = tf2onnx.convert.from_function(serve, input_signature=serve.input_signature, opset=int(opset),
                                                  custom_op_handlers=dict(CUSTOM_OP_HANDLERS))
+        frozen = _freeze_captured_inputs(proto, serve.get_concrete_function(), keep={INPUT_NAME})
+    if frozen:
+        log.info(f"{model.name}: {len(frozen)} entradas capturadas convertidas en constantes: {frozen}")
     _rename_outputs(proto, names)
     proto.doc_string = f"skin-lesion-dl {model.name}: entrada image float32 RGB [0, 255]"
     import onnx
