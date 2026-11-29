@@ -1,0 +1,69 @@
+{
+  "model": "cci_uniform_weights",
+  "label": "final",
+  "seed": 0,
+  "val_fold": 4,
+  "hyperparameters": {
+    "learning_rate": 5.508090334498934e-05,
+    "weight_decay": 1.1607855761024274e-05,
+    "dropout": 0.2
+  },
+  "evaluated_test": true,
+  "evaluated_train": true,
+  "n_images": {
+    "train": 6868,
+    "val": 1716,
+    "test": 1431
+  },
+  "epochs": {
+    "warmup": 5,
+    "finetune_max": 30,
+    "finetune_run": 9,
+    "finetune_best": 4
+  },
+  "best_val_balanced_accuracy_during_training": 0.7518417412500448,
+  "train_time_s": {
+    "warmup": 377.23835867399976,
+    "finetune": 928.6529961900014,
+    "total": 1305.8913548640012
+  },
+  "inference_s_per_image": {
+    "val": 0.0035479584871789607,
+    "test": 0.0035677305234112777,
+    "train": 0.0035364895018926037
+  },
+  "inference_batch_size": 32,
+  "batch_size": 32,
+  "micro_batch_size": 32,
+  "gradient_accumulation_steps": 1,
+  "params": {
+    "warmup": {
+      "trainable": 5384,
+      "non_trainable": 85798656,
+      "total": 85804040
+    },
+    "finetune": {
+      "trainable": 85804040,
+      "non_trainable": 0,
+      "total": 85804040
+    }
+  },
+  "mixed_precision": true,
+  "deterministic": false,
+  "environment": {
+    "python": "3.11.18",
+    "tensorflow": "2.20.0",
+    "keras": "3.15.1",
+    "cuda": "12.5.1",
+    "cudnn": "9",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "gpus": [
+      {
+        "device": "/physical_device:GPU:0",
+        "name": "NVIDIA L4",
+        "compute_capability": "8.9"
+      }
+    ]
+  },
+  "finished_at": "2026-11-29T02:40:04+00:00"
+}
