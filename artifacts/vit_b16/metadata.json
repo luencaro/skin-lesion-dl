@@ -1,0 +1,433 @@
+{
+  "model": "vit_b16",
+  "family": "Transformer",
+  "created_at": "2026-11-29T18:44:59+00:00",
+  "format": "onnx",
+  "opset": 17,
+  "run": {
+    "label": "final",
+    "seed": 0,
+    "val_fold": 0,
+    "run_dir": "outputs/runs/vit_b16/final/s0_f0"
+  },
+  "global_seed": 42,
+  "versions": {
+    "python": "3.11.18",
+    "tensorflow": "2.20.0",
+    "keras": "3.15.1",
+    "tf2onnx": "1.17.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "numpy": "2.4.6"
+  },
+  "hyperparameters": {
+    "learning_rate": 5.508090334498934e-05,
+    "weight_decay": 1.1607855761024274e-05,
+    "dropout": 0.2
+  },
+  "model_config": {
+    "keras_hub_preset": "vit_base_patch16_224_imagenet",
+    "weights": "imagenet"
+  },
+  "classes": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "resolution": [
+    224,
+    224
+  ],
+  "input": {
+    "name": "image",
+    "shape": [
+      null,
+      224,
+      224,
+      3
+    ],
+    "dtype": "float32",
+    "range": [
+      0.0,
+      255.0
+    ],
+    "layout": "NHWC",
+    "color": "RGB"
+  },
+  "preprocessing": {
+    "color": "RGB",
+    "layout": "NHWC",
+    "dtype": "float32",
+    "range": [
+      0.0,
+      255.0
+    ],
+    "resize": [
+      224,
+      224
+    ],
+    "resize_method": "bilinear",
+    "antialias": true,
+    "keep_aspect_ratio": false,
+    "clip": [
+      0.0,
+      255.0
+    ],
+    "normalization": "dentro del modelo (capa preprocess)",
+    "steps": [
+      "decodificar JPEG/PNG a RGB de 8 bits",
+      "redimensionar a 224 x 224 (bilinear, antialias, sin conservar la relación de aspecto)",
+      "convertir a float32 sin normalizar, en [0, 255]"
+    ]
+  },
+  "outputs": {
+    "logits": {
+      "shape": [
+        null,
+        7
+      ]
+    },
+    "probabilities": {
+      "shape": [
+        null,
+        7
+      ]
+    },
+    "embedding": {
+      "shape": [
+        null,
+        768
+      ]
+    }
+  },
+  "cam": {
+    "supported": false,
+    "kind": null,
+    "formula": null
+  },
+  "temperature": 1.805971055497859,
+  "conformal": {
+    "score": "lac",
+    "use_temperature": true,
+    "calibration_split": "val",
+    "n_calibration": 1717,
+    "quantiles": {
+      "0.1": 0.7480305677659138,
+      "0.05": 0.8907895561357402
+    }
+  },
+  "metrics": {
+    "val": {
+      "n": 1717,
+      "balanced_accuracy": 0.7889067373401978,
+      "accuracy": 0.8299359347699475,
+      "f1_macro": 0.7473449716252188,
+      "f1_weighted": 0.8360320908043741,
+      "auc_roc_macro_ovr": 0.9699737029149389,
+      "auc_pr_macro": 0.8162320936775849,
+      "mcc": 0.6982105949452133,
+      "ece": 0.07390949468194072,
+      "cross_entropy": 0.5448208017153984,
+      "per_class": {
+        "akiec": {
+          "precision": 0.6363636363636364,
+          "recall": 0.625,
+          "f1": 0.6306306306306306,
+          "support": 56
+        },
+        "bcc": {
+          "precision": 0.7419354838709677,
+          "recall": 0.7840909090909091,
+          "f1": 0.7624309392265194,
+          "support": 88
+        },
+        "bkl": {
+          "precision": 0.5910780669144982,
+          "recall": 0.8457446808510638,
+          "f1": 0.6958424507658644,
+          "support": 188
+        },
+        "df": {
+          "precision": 0.5333333333333333,
+          "recall": 0.8,
+          "f1": 0.64,
+          "support": 20
+        },
+        "mel": {
+          "precision": 0.6321243523316062,
+          "recall": 0.6387434554973822,
+          "f1": 0.6354166666666666,
+          "support": 191
+        },
+        "nv": {
+          "precision": 0.9506172839506173,
+          "recall": 0.8704347826086957,
+          "f1": 0.908760780753518,
+          "support": 1150
+        },
+        "vasc": {
+          "precision": 0.9583333333333334,
+          "recall": 0.9583333333333334,
+          "f1": 0.9583333333333334,
+          "support": 24
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "akiec",
+          "bcc",
+          "bkl",
+          "df",
+          "mel",
+          "nv",
+          "vasc"
+        ],
+        "matrix": [
+          [
+            35,
+            5,
+            6,
+            4,
+            3,
+            3,
+            0
+          ],
+          [
+            4,
+            69,
+            6,
+            4,
+            2,
+            2,
+            1
+          ],
+          [
+            6,
+            8,
+            159,
+            1,
+            5,
+            9,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            3,
+            23,
+            1,
+            122,
+            38,
+            0
+          ],
+          [
+            4,
+            8,
+            73,
+            4,
+            60,
+            1001,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            23
+          ]
+        ]
+      }
+    },
+    "test": {
+      "n": 1431,
+      "balanced_accuracy": 0.664597307503846,
+      "accuracy": 0.8092243186582809,
+      "f1_macro": 0.6705008635186187,
+      "f1_weighted": 0.8160458589108877,
+      "auc_roc_macro_ovr": 0.9604580768047922,
+      "auc_pr_macro": 0.7490486242400741,
+      "mcc": 0.6515531198187698,
+      "ece": 0.08980356277645599,
+      "cross_entropy": 0.6112354311072609,
+      "per_class": {
+        "akiec": {
+          "precision": 0.4807692307692308,
+          "recall": 0.5434782608695652,
+          "f1": 0.5102040816326531,
+          "support": 46
+        },
+        "bcc": {
+          "precision": 0.8412698412698413,
+          "recall": 0.7162162162162162,
+          "f1": 0.7737226277372263,
+          "support": 74
+        },
+        "bkl": {
+          "precision": 0.5794871794871795,
+          "recall": 0.7197452229299363,
+          "f1": 0.6420454545454546,
+          "support": 157
+        },
+        "df": {
+          "precision": 0.4375,
+          "recall": 0.4117647058823529,
+          "f1": 0.42424242424242425,
+          "support": 17
+        },
+        "mel": {
+          "precision": 0.5347593582887701,
+          "recall": 0.6289308176100629,
+          "f1": 0.5780346820809249,
+          "support": 159
+        },
+        "nv": {
+          "precision": 0.9357696566998892,
+          "recall": 0.8820459290187892,
+          "f1": 0.908113917248791,
+          "support": 958
+        },
+        "vasc": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571,
+          "support": 20
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "akiec",
+          "bcc",
+          "bkl",
+          "df",
+          "mel",
+          "nv",
+          "vasc"
+        ],
+        "matrix": [
+          [
+            25,
+            3,
+            9,
+            0,
+            6,
+            3,
+            0
+          ],
+          [
+            0,
+            53,
+            7,
+            3,
+            3,
+            8,
+            0
+          ],
+          [
+            14,
+            2,
+            113,
+            3,
+            15,
+            10,
+            0
+          ],
+          [
+            6,
+            0,
+            3,
+            7,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            2,
+            20,
+            0,
+            100,
+            34,
+            0
+          ],
+          [
+            4,
+            3,
+            43,
+            3,
+            60,
+            845,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            2,
+            15
+          ]
+        ]
+      }
+    }
+  },
+  "roundtrip": {
+    "n_images": 32,
+    "max_abs_error": 9.5367431640625e-07,
+    "atol": 0.0001,
+    "same_predicted_class": true,
+    "passed": true,
+    "images": "val"
+  },
+  "fp16": {
+    "enabled": false
+  },
+  "benchmark": {
+    "latency_ms_median": 206.7262065002069,
+    "latency_ms_p95": 209.9224906500467,
+    "latency_ms_mean": 206.7860712899983,
+    "repeats": 100,
+    "warmup": 10,
+    "intra_op_threads": 2,
+    "peak_rss_mb": 631.33984375,
+    "rss_before_load_mb": 50.60546875,
+    "file_size_mb": 327.61278915405273,
+    "onnxruntime": "1.32.0",
+    "provider": "CPUExecutionProvider"
+  },
+  "params": {
+    "trainable": 85804039,
+    "non_trainable": 0,
+    "total": 85804039
+  },
+  "size_mb": 327.61278915405273,
+  "size_limit_mb": 95.0,
+  "serving_file": "model.onnx",
+  "live": false,
+  "ood": {
+    "metric": "cosine_knn_mean",
+    "k": 5,
+    "quantile": 0.99,
+    "threshold": 0.6084193587303162,
+    "n_reference": 1000,
+    "n_calibration": 500,
+    "calibration_split": "val",
+    "distance_median_val": 0.31394314765930176,
+    "file": "ood_reference.npz"
+  }
+}
