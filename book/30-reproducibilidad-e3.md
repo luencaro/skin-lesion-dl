@@ -105,6 +105,9 @@ El cálculo supone que la GPU trabaja a su potencia nominal durante todo el entr
 
 ## Datos y código
 
+- **Archivo citable:** [DOI 10.5281/zenodo.24664240](https://doi.org/10.5281/zenodo.24664240). El depósito conserva la versión publicada; las correcciones posteriores de documentación no modifican sus archivos.
+- **Dashboard:** [Cromia](https://skin-lesion-dashboard.onrender.com).
+
 - **Código:** [github.com/luencaro/skin-lesion-dl](https://github.com/luencaro/skin-lesion-dl/), con la licencia de `LICENSE` y la cita en `CITATION.cff`. El protocolo está congelado en el tag `e3-protocolo` y el estándar en `e3-estandar`.
 - **Datos:** HAM10000, versión 4 en Harvard Dataverse ([doi:10.7910/DVN/DBW86T](https://doi.org/10.7910/DVN/DBW86T)), con descarga manual en `data/raw/` y verificación con `python -m src.verify_data` (SHA-256 de `data/hashes.json`). La partición es `data/splits.csv`, con su hash en `data/splits_hash.json`.
 - **Resultados:** se versionan las salidas livianas de `outputs/` y los `metadata.json` de `artifacts/`. Los pesos (`model.weights.h5`) y los `.onnx` de `artifacts/` no se versionan por tamaño.
@@ -147,4 +150,8 @@ Los estados y la mayoría de los ítems son los del capítulo 22. Aquí se indic
 
 ## Reproducción independiente
 
-Pendiente: discrepancia máxima.
+No se dispone de un informe de reproducción independiente ni de una discrepancia máxima medida por un tercero; este requisito permanece pendiente.
+
+## Trazabilidad de correcciones del Entregable 2
+
+No se recibieron observaciones ni solicitudes de corrección del docente sobre el Entregable 2. Por ello no hay correcciones docentes que consignar en una matriz de trazabilidad; las modificaciones del E3 corresponden a la evolución del proyecto y a sus requisitos propios.
