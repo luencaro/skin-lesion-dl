@@ -1,0 +1,16 @@
+modelo,run,val_ba_mejor_epoca,epocas_fase_a,epocas_fase_b,mejor_epoca_fase_b,maximo_fase_b,perdida_nan,divergente
+cci,s0_f0,0.7472198474450675,5,16,11,30,False,False
+cci,s0_f1,0.7524186626708532,5,12,7,30,False,False
+cci,s0_f2,0.8042025067299422,5,12,7,30,False,False
+cci,s0_f3,0.7258105654718188,5,11,6,30,False,False
+cci,s0_f4,0.767304103945163,5,8,3,30,False,False
+cci_fixed_p,s0_f0,0.7644544946463723,5,17,12,30,False,False
+cci_fixed_p,s0_f1,0.7461567461257209,5,9,4,30,False,False
+cci_fixed_p,s0_f2,0.8256165891909223,5,13,8,30,False,False
+cci_fixed_p,s0_f3,0.7426052579762633,5,12,7,30,False,False
+cci_fixed_p,s0_f4,0.7467970407542163,5,12,7,30,False,False
+cci_uniform_weights,s0_f0,0.7778114057966192,5,14,9,30,False,False
+cci_uniform_weights,s0_f1,0.7719664069356019,5,10,5,30,False,False
+cci_uniform_weights,s0_f2,0.7913317857407226,5,8,3,30,False,False
+cci_uniform_weights,s0_f3,0.7090436004280599,5,8,3,30,False,False
+cci_uniform_weights,s0_f4,0.7518417412500448,5,9,4,30,False,False
