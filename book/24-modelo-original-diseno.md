@@ -143,4 +143,4 @@ La ablación aísla los tres componentes propios con las mismas corridas que el 
 
 La variante sin invarianza conserva el número de parámetros del modelo completo y pone a prueba la predicción secundaria 2; la de Shades of Gray fijo reproduce el trabajo cercano más directo.
 
-Por el cómputo disponible, las variantes de ablación no se ajustan por separado: usan los hiperparámetros seleccionados para el modelo completo. Esto favorece ligeramente al modelo completo, cuyos hiperparámetros se eligieron para él, y se declara como desviación. La fila del backbone sin la capa corresponde al modelo del benchmark, que ya se ajustó con su propio presupuesto.
+Por el cómputo disponible, el modelo completo y las variantes de ablación no tienen ajuste propio: heredan los hiperparámetros de ViT-B/16 (desviación D4). La fila del backbone sin la capa corresponde al modelo del benchmark, ajustado con su propio presupuesto. De las cuatro variantes previstas, solo `cci_fixed_p` y `cci_uniform_weights` cuentan con cinco corridas definitivas; véanse los capítulos 26 y 27 para los contrastes realizados.
