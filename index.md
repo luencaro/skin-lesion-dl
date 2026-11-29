@@ -8,6 +8,10 @@ El diagnóstico temprano del melanoma y de otras lesiones cutáneas depende en b
 
 Este proyecto tiene como propósito proponer una arquitectura de aprendizaje profundo para la clasificación de las siete categorías diagnósticas de HAM10000 que supere a los modelos de referencia empleados en la literatura. Como punto de partida, una revisión sistemática permitió identificar esos modelos de referencia, VGG-16, ResNet-50 y MobileNetV2, cuyo análisis se presenta en este documento.
 
+El Entregable 3 incorpora una capa de constancia de color invariante (CCI) con ViT-B/16. En HAM10000, CCI no supera al backbone ni a los modelos profundos del benchmark en exactitud balanceada; sí reduce la degradación ante ganancias de canal en un análisis exploratorio. Los resultados y sus limitaciones se detallan en los capítulos finales.
+
+**Recursos:** [Repositorio](https://github.com/luencaro/skin-lesion-dl) · [Dashboard Cromia](https://skin-lesion-dashboard.onrender.com) · [DOI 10.5281/zenodo.24664240](https://doi.org/10.5281/zenodo.24664240).
+
 ## Contenido
 
 - [Descripción del proyecto](book/01-descripcion-del-proyecto.md): planteamiento del problema, antecedentes, justificación y objetivos.
@@ -35,3 +39,8 @@ Este proyecto tiene como propósito proponer una arquitectura de aprendizaje pro
 - [Benchmark del Entregable 2](book/20-benchmark-e2.ipynb): tabla principal, contrastes confirmatorios, comparación global, bondad de ajuste, sobreajuste, efectos mixtos, calibración, incertidumbre, robustez, interpretabilidad, errores, techo, costo, réplica y limitación del paper guía.
 - [Auditoría de fuga y contrato de datos](book/21-auditoria-fuga.ipynb): intersección de lesiones, duplicados, vecinos cercanos, metadatos, validación adversarial, pruebas de sanidad y contrato de datos.
 - [Reproducibilidad](book/22-reproducibilidad.md): entorno, comandos, seguimiento de experimentos, lista de verificación y desviaciones declaradas.
+- [Validación estadística](book/26-validacion-estadistica.md): contrastes confirmatorios, efectos, potencia y ablación.
+- [Evaluación ampliada](book/27-evaluacion-ampliada.md): brecha entre fuentes, incertidumbre, robustez e interpretabilidad.
+- [Dashboard y despliegue](book/28-dashboard-despliegue.md): aplicación, exportación ONNX y acceso público.
+- [Conclusiones y limitaciones](book/29-conclusiones.md): veredicto, amenazas, riesgos y trabajo futuro.
+- [Reproducibilidad del E3](book/30-reproducibilidad-e3.md): entorno, cómputo, resultados y archivo citable.

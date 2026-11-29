@@ -30,7 +30,7 @@ La [](#tbl-ablacion) del capítulo 26 contrasta el modelo completo con las dos v
 - **Frente a `cci_fixed_p`** ($p$ fijo): $\bar{d} = -0{,}0116$, con IC 95 % de Nadeau y Bengio [−0,0360; 0,0128].
 - **Frente a `cci_uniform_weights`** (pesos espaciales uniformes): $\bar{d} = -0{,}0379$, IC [−0,0926; 0,0167]. El IC por bootstrap por lesión, [−0,0628; −0,0157], queda entero por debajo de 0.
 
-Ninguno de los dos componentes que distinguen el diseño de Shades of Gray, el orden $p$ aprendido y los pesos espaciales aprendidos, mejora la exactitud balanceada en estas corridas. El modelo sin pesos espaciales aprendidos es el mejor de las tres variantes en test (0,6665, frente a 0,6286 del completo; `outputs/benchmark_e2/tabla_maestra.csv`). Las variantes `cci_no_invariance` (predicción secundaria 2) y `cci_shades_of_gray` están configuradas, pero no se entrenaron, así que no se puede comprobar si la ventaja desaparece al retirar la invarianza.
+No se demuestra que el orden $p$ aprendido ni los pesos espaciales aprendidos mejoren la exactitud balanceada: ambos contrastes tienen diferencias medias negativas y la decisión preregistrada es no concluyente. El modelo sin pesos espaciales aprendidos es el mejor de las tres variantes en test (0,6665, frente a 0,6286 del completo; `outputs/benchmark_e2/tabla_maestra.csv`). Las variantes `cci_no_invariance` (predicción secundaria 2) y `cci_shades_of_gray` están configuradas, pero no se entrenaron, así que no se puede comprobar si la ventaja desaparece al retirar la invarianza.
 
 ## Calibración
 

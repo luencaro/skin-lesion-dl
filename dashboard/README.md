@@ -1,5 +1,7 @@
 # Cromia: dashboard del proyecto
 
+[Acceso público](https://skin-lesion-dashboard.onrender.com) · [Archivo del software en Zenodo](https://doi.org/10.5281/zenodo.24664240).
+
 Aplicación Dash + Plotly + una hoja CSS (`assets/cromia.css`), sin frameworks JS adicionales. Solo
 lee `dashboard/data/`, que genera el pipeline; no importa TensorFlow ni `src/`.
 
@@ -61,7 +63,7 @@ calculan en la app a partir de esos archivos.
 
 ```bash
 cd dashboard && python smoke_test.py                         # en proceso
-python dashboard/smoke_test.py --url https://<servicio>.onrender.com
+python dashboard/smoke_test.py --url https://skin-lesion-dashboard.onrender.com
 pytest tests/test_dashboard.py                               # incluye modelos ONNX sintéticos (TensorFlow en CPU)
 ```
 

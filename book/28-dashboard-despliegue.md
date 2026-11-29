@@ -85,7 +85,7 @@ El despliegue usa solo las dependencias de inferencia (`dashboard/requirements.t
    cd dashboard && gunicorn app:server --workers 1 --threads 2 --timeout 120
    ```
 3. **Desplegar en Render** con `render.yaml`, que define un servicio web Python en el plan gratuito con raíz en `dashboard/`. El servicio instala con `pip install -r requirements.txt` y arranca con `gunicorn app:server --workers 1 --threads 2 --timeout 120`. La comprobación de salud se hace en `/`, el despliegue es automático y las variables son `PYTHON_VERSION` = 3.11.18 y `ORT_THREADS` = 2. Con un solo worker, la caché de sesiones ONNX (2 modelos) es por proceso y cabe en los 512 MB del plan. Basta con conectar el repositorio en Render como Blueprint.
-4. **Probar el despliegue**: `python dashboard/smoke_test.py --url <URL del servicio>`.
+4. **Probar el despliegue**: `python dashboard/smoke_test.py --url https://skin-lesion-dashboard.onrender.com`.
 
 ## Prueba de humo
 
@@ -99,8 +99,8 @@ El despliegue usa solo las dependencias de inferencia (`dashboard/requirements.t
 
 Las pruebas `tests/test_dashboard.py` cubren además los modelos ONNX sintéticos.
 
-Pendiente: resultado de la prueba de humo. No hay registro de su ejecución en `outputs/`.
+La prueba de humo completa del servicio público aún no tiene un registro versionado en `outputs/`. El informe `outputs/tests/junit.xml` registra 96 pruebas unitarias sin fallos (29/11/2026); no sustituye la prueba HTTP del despliegue.
 
 ## URL pública
 
-Pendiente: URL de Render.
+El dashboard Cromia está desplegado en [https://skin-lesion-dashboard.onrender.com](https://skin-lesion-dashboard.onrender.com). El archivo citable del proyecto está disponible en [Zenodo](https://doi.org/10.5281/zenodo.24664240).
