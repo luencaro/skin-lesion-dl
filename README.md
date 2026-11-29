@@ -1,5 +1,9 @@
 # skin-lesion-dl
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24664240.svg)](https://doi.org/10.5281/zenodo.24664240)
+
+[Dashboard público (Cromia)](https://skin-lesion-dashboard.onrender.com) · [Archivo del software en Zenodo](https://doi.org/10.5281/zenodo.24664240)
+
 Clasificación de imágenes dermatoscópicas del conjunto HAM10000 con TensorFlow/Keras.
 El proyecto compara ocho arquitecturas preentrenadas y dos baselines con una partición agrupada
 por lesión y pruebas estadísticas, y propone un modelo original: una **capa de constancia de color
@@ -102,7 +106,7 @@ y que estén las 10015 imágenes y máscaras descomprimidas. Termina con código
 
 ### Conjuntos externos (evaluación externa)
 
-PAD-UFES-20, Derm7pt y BCN20000 se usan solo para evaluar las corridas definitivas, sin reentrenar
+PAD-UFES-20, Derm7pt y BCN20000 se previeron solo para evaluar las corridas definitivas, sin reentrenar
 (desviación D5; `experiments/protocolo.md`, sección 5). La descarga es manual y cada conjunto va en
 su carpeta de `data/external/`, que `.gitignore` excluye. Las rutas, los nombres de archivo y de
 columna, el mapeo de clases y las clases excluidas están en `configs/external.yaml`.
@@ -219,16 +223,16 @@ info = model.get_layer(CCI_NAME).explain(images)          # p, pesos espaciales 
 ```
 
 Se registra como `cci` en el REGISTRY y se entrena con el mismo pipeline que los demás modelos.
-Antes hay que fijar `backbone` en `configs/cci.yaml` con la regla del capítulo 24 (el modelo
-del benchmark con mayor exactitud balanceada media en validación en el Entregable 2):
+El backbone definitivo es `vit_b16`, fijado en `configs/cci.yaml` según la regla del capítulo 24. CCI hereda sus hiperparámetros sin ajuste propio (D4). Para reproducir las corridas definitivas:
 
 ```bash
-uv run python -m src.tune  --model cci
 uv run python -m src.final --model cci
+uv run python -m src.final --model cci_fixed_p
+uv run python -m src.final --model cci_uniform_weights
 ```
 
 Las variantes de ablación del capítulo 24 son `cci_fixed_p`, `cci_uniform_weights`,
-`cci_no_invariance` y `cci_shades_of_gray` (`configs/cci_*.yaml`, que heredan de `cci.yaml`).
+`cci_no_invariance` y `cci_shades_of_gray` (`configs/cci_*.yaml`, que heredan de `cci.yaml`). Solo las dos primeras tienen corridas definitivas registradas; las otras quedan como trabajo futuro.
 
 ## Pruebas
 
@@ -286,7 +290,7 @@ y no se guardan ni se registran. Detalles en `dashboard/README.md`.
 - **Render**: `render.yaml` define el servicio web (`rootDir: dashboard`,
   `gunicorn app:server --workers 1 --threads 2 --timeout 120`, `PYTHON_VERSION` fija). Antes de
   desplegar, regenera y versiona `dashboard/data/` con `python -m src.export_dashboard`.
-  Después: `python dashboard/smoke_test.py --url https://<servicio>.onrender.com`.
+  Después: `python dashboard/smoke_test.py --url https://skin-lesion-dashboard.onrender.com`.
 - **Entrenamiento reproducible**: `Dockerfile` (Python 3.11.18, TensorFlow 2.20 con CUDA desde
   pip, `uv.lock`); ver las instrucciones al inicio del archivo.
 - **Dependencias**: `uv.lock` es la fuente de verdad; `requirements-train.txt` se exporta de él
@@ -323,4 +327,4 @@ lee `dashboard/data/`, y su lógica está dividida en `dashboard/pages/` (interf
 
 El código se distribuye bajo la licencia MIT (`LICENSE`). Los datos de HAM10000 tienen su propia
 licencia, CC BY-NC 4.0, y no se incluyen en el repositorio (`DATA_STATEMENT.md`). Para citar el
-repositorio, ver `CITATION.cff`.
+repositorio, ver `CITATION.cff` y el registro [Zenodo](https://doi.org/10.5281/zenodo.24664240). Los cambios posteriores a la publicación no alteran el archivo ya depositado.
