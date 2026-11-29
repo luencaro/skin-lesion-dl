@@ -1,0 +1,110 @@
+2026-11-28 19:18:29 INFO cci | final s0_f0 | Fase A: 5 épocas, backbone congelado
+2026-11-28 19:42:18 INFO cci | final s0_f0 | Fase A: 5 épocas, backbone congelado
+2026-11-28 19:43:51 INFO cci | final s0_f0 | warmup | época 1/5 | loss 1.5844 | val_bal_acc 0.5713 | mejor 0.5713 | 1m 33s
+2026-11-28 19:45:02 INFO cci | final s0_f0 | warmup | época 2/5 | loss 1.0802 | val_bal_acc 0.5916 | mejor 0.5916 | 1m 12s
+2026-11-28 19:46:14 INFO cci | final s0_f0 | warmup | época 3/5 | loss 0.9718 | val_bal_acc 0.6440 | mejor 0.6440 | 1m 11s
+2026-11-28 19:47:25 INFO cci | final s0_f0 | warmup | época 4/5 | loss 0.8883 | val_bal_acc 0.6447 | mejor 0.6447 | 1m 11s
+2026-11-28 19:48:37 INFO cci | final s0_f0 | warmup | época 5/5 | loss 0.8266 | val_bal_acc 0.7043 | mejor 0.7043 | 1m 12s
+2026-11-28 19:48:37 INFO cci | final s0_f0 | Fase B: hasta 30 épocas, todo descongelado
+2026-11-28 19:51:05 INFO cci | final s0_f0 | finetune | época 1/30 | loss 0.9450 | val_bal_acc 0.7315 | mejor 0.7315 | 2m 29s
+2026-11-28 19:52:43 INFO cci | final s0_f0 | finetune | época 2/30 | loss 0.6049 | val_bal_acc 0.6897 | mejor 0.7315 | 1m 37s
+2026-11-28 19:54:20 INFO cci | final s0_f0 | finetune | época 3/30 | loss 0.4597 | val_bal_acc 0.7245 | mejor 0.7315 | 1m 38s
+2026-11-28 19:55:58 INFO cci | final s0_f0 | finetune | época 4/30 | loss 0.3592 | val_bal_acc 0.7242 | mejor 0.7315 | 1m 38s
+2026-11-28 19:57:36 INFO cci | final s0_f0 | finetune | época 5/30 | loss 0.2700 | val_bal_acc 0.6906 | mejor 0.7315 | 1m 38s
+2026-11-28 19:59:14 INFO cci | final s0_f0 | finetune | época 6/30 | loss 0.3052 | val_bal_acc 0.7326 | mejor 0.7326 | 1m 38s
+2026-11-28 20:00:51 INFO cci | final s0_f0 | finetune | época 7/30 | loss 0.2757 | val_bal_acc 0.6798 | mejor 0.7326 | 1m 38s
+2026-11-28 20:02:29 INFO cci | final s0_f0 | finetune | época 8/30 | loss 0.1488 | val_bal_acc 0.7373 | mejor 0.7373 | 1m 38s
+2026-11-28 20:04:07 INFO cci | final s0_f0 | finetune | época 9/30 | loss 0.1174 | val_bal_acc 0.7306 | mejor 0.7373 | 1m 37s
+2026-11-28 20:05:44 INFO cci | final s0_f0 | finetune | época 10/30 | loss 0.0954 | val_bal_acc 0.7013 | mejor 0.7373 | 1m 37s
+2026-11-28 20:07:21 INFO cci | final s0_f0 | finetune | época 11/30 | loss 0.0664 | val_bal_acc 0.7472 | mejor 0.7472 | 1m 37s
+2026-11-28 20:08:58 INFO cci | final s0_f0 | finetune | época 12/30 | loss 0.0743 | val_bal_acc 0.7162 | mejor 0.7472 | 1m 37s
+2026-11-28 20:10:35 INFO cci | final s0_f0 | finetune | época 13/30 | loss 0.0645 | val_bal_acc 0.7053 | mejor 0.7472 | 1m 37s
+2026-11-28 20:12:12 INFO cci | final s0_f0 | finetune | época 14/30 | loss 0.0436 | val_bal_acc 0.6992 | mejor 0.7472 | 1m 37s
+2026-11-28 20:13:49 INFO cci | final s0_f0 | finetune | época 15/30 | loss 0.0380 | val_bal_acc 0.7214 | mejor 0.7472 | 1m 37s
+2026-11-28 20:15:25 INFO cci | final s0_f0 | finetune | época 16/30 | loss 0.0269 | val_bal_acc 0.7152 | mejor 0.7472 | 1m 37s
+2026-11-28 20:15:26 INFO cci | final s0_f0 | parada temprana en la época 16
+2026-11-28 20:15:26 INFO cci | final s0_f0 | se restauran los pesos de la época 11 de la fase B
+2026-11-28 20:16:16 INFO cci | final s0_f0 | val balanced_accuracy = 0.7472 (época 11 de la fase B) | entrenamiento 33m 08s -> outputs/runs/cci/final/s0_f0
+2026-11-28 20:16:47 INFO cci | final s0_f1 | Fase A: 5 épocas, backbone congelado
+2026-11-28 20:18:21 INFO cci | final s0_f1 | warmup | época 1/5 | loss 1.6236 | val_bal_acc 0.5892 | mejor 0.5892 | 1m 34s
+2026-11-28 20:19:33 INFO cci | final s0_f1 | warmup | época 2/5 | loss 1.1139 | val_bal_acc 0.6391 | mejor 0.6391 | 1m 12s
+2026-11-28 20:20:45 INFO cci | final s0_f1 | warmup | época 3/5 | loss 0.9717 | val_bal_acc 0.6127 | mejor 0.6391 | 1m 12s
+2026-11-28 20:21:57 INFO cci | final s0_f1 | warmup | época 4/5 | loss 0.8882 | val_bal_acc 0.6526 | mejor 0.6526 | 1m 12s
+2026-11-28 20:23:08 INFO cci | final s0_f1 | warmup | época 5/5 | loss 0.8352 | val_bal_acc 0.6442 | mejor 0.6526 | 1m 12s
+2026-11-28 20:23:08 INFO cci | final s0_f1 | Fase B: hasta 30 épocas, todo descongelado
+2026-11-28 20:25:40 INFO cci | final s0_f1 | finetune | época 1/30 | loss 0.9341 | val_bal_acc 0.7166 | mejor 0.7166 | 2m 31s
+2026-11-28 20:27:17 INFO cci | final s0_f1 | finetune | época 2/30 | loss 0.5932 | val_bal_acc 0.7234 | mejor 0.7234 | 1m 37s
+2026-11-28 20:28:54 INFO cci | final s0_f1 | finetune | época 3/30 | loss 0.4662 | val_bal_acc 0.7231 | mejor 0.7234 | 1m 37s
+2026-11-28 20:30:31 INFO cci | final s0_f1 | finetune | época 4/30 | loss 0.3480 | val_bal_acc 0.7470 | mejor 0.7470 | 1m 37s
+2026-11-28 20:32:07 INFO cci | final s0_f1 | finetune | época 5/30 | loss 0.3112 | val_bal_acc 0.7412 | mejor 0.7470 | 1m 37s
+2026-11-28 20:33:45 INFO cci | final s0_f1 | finetune | época 6/30 | loss 0.2361 | val_bal_acc 0.7272 | mejor 0.7470 | 1m 37s
+2026-11-28 20:35:22 INFO cci | final s0_f1 | finetune | época 7/30 | loss 0.1796 | val_bal_acc 0.7524 | mejor 0.7524 | 1m 37s
+2026-11-28 20:36:59 INFO cci | final s0_f1 | finetune | época 8/30 | loss 0.1748 | val_bal_acc 0.7234 | mejor 0.7524 | 1m 37s
+2026-11-28 20:38:35 INFO cci | final s0_f1 | finetune | época 9/30 | loss 0.1264 | val_bal_acc 0.7037 | mejor 0.7524 | 1m 36s
+2026-11-28 20:40:12 INFO cci | final s0_f1 | finetune | época 10/30 | loss 0.0956 | val_bal_acc 0.7503 | mejor 0.7524 | 1m 36s
+2026-11-28 20:41:48 INFO cci | final s0_f1 | finetune | época 11/30 | loss 0.1387 | val_bal_acc 0.7320 | mejor 0.7524 | 1m 36s
+2026-11-28 20:43:24 INFO cci | final s0_f1 | finetune | época 12/30 | loss 0.1053 | val_bal_acc 0.6927 | mejor 0.7524 | 1m 36s
+2026-11-28 20:43:25 INFO cci | final s0_f1 | parada temprana en la época 12
+2026-11-28 20:43:25 INFO cci | final s0_f1 | se restauran los pesos de la época 7 de la fase B
+2026-11-28 20:44:07 INFO cci | final s0_f1 | val balanced_accuracy = 0.7524 (época 7 de la fase B) | entrenamiento 26m 37s -> outputs/runs/cci/final/s0_f1
+2026-11-28 20:44:37 INFO cci | final s0_f2 | Fase A: 5 épocas, backbone congelado
+2026-11-28 20:46:10 INFO cci | final s0_f2 | warmup | época 1/5 | loss 1.5794 | val_bal_acc 0.6296 | mejor 0.6296 | 1m 34s
+2026-11-28 20:47:22 INFO cci | final s0_f2 | warmup | época 2/5 | loss 1.1283 | val_bal_acc 0.7013 | mejor 0.7013 | 1m 12s
+2026-11-28 20:48:33 INFO cci | final s0_f2 | warmup | época 3/5 | loss 1.0144 | val_bal_acc 0.7207 | mejor 0.7207 | 1m 11s
+2026-11-28 20:49:45 INFO cci | final s0_f2 | warmup | época 4/5 | loss 0.9224 | val_bal_acc 0.7095 | mejor 0.7207 | 1m 11s
+2026-11-28 20:50:56 INFO cci | final s0_f2 | warmup | época 5/5 | loss 0.8956 | val_bal_acc 0.6954 | mejor 0.7207 | 1m 11s
+2026-11-28 20:50:56 INFO cci | final s0_f2 | Fase B: hasta 30 épocas, todo descongelado
+2026-11-28 20:53:25 INFO cci | final s0_f2 | finetune | época 1/30 | loss 1.0009 | val_bal_acc 0.7510 | mejor 0.7510 | 2m 29s
+2026-11-28 20:55:02 INFO cci | final s0_f2 | finetune | época 2/30 | loss 0.6160 | val_bal_acc 0.7497 | mejor 0.7510 | 1m 36s
+2026-11-28 20:56:39 INFO cci | final s0_f2 | finetune | época 3/30 | loss 0.5517 | val_bal_acc 0.7529 | mejor 0.7529 | 1m 37s
+2026-11-28 20:58:16 INFO cci | final s0_f2 | finetune | época 4/30 | loss 0.4546 | val_bal_acc 0.7984 | mejor 0.7984 | 1m 37s
+2026-11-28 20:59:52 INFO cci | final s0_f2 | finetune | época 5/30 | loss 0.3034 | val_bal_acc 0.7734 | mejor 0.7984 | 1m 37s
+2026-11-28 21:01:29 INFO cci | final s0_f2 | finetune | época 6/30 | loss 0.2389 | val_bal_acc 0.7834 | mejor 0.7984 | 1m 37s
+2026-11-28 21:03:05 INFO cci | final s0_f2 | finetune | época 7/30 | loss 0.1843 | val_bal_acc 0.8042 | mejor 0.8042 | 1m 37s
+2026-11-28 21:04:42 INFO cci | final s0_f2 | finetune | época 8/30 | loss 0.1539 | val_bal_acc 0.8019 | mejor 0.8042 | 1m 37s
+2026-11-28 21:06:19 INFO cci | final s0_f2 | finetune | época 9/30 | loss 0.1813 | val_bal_acc 0.7344 | mejor 0.8042 | 1m 37s
+2026-11-28 21:07:56 INFO cci | final s0_f2 | finetune | época 10/30 | loss 0.1351 | val_bal_acc 0.7963 | mejor 0.8042 | 1m 37s
+2026-11-28 21:09:32 INFO cci | final s0_f2 | finetune | época 11/30 | loss 0.0763 | val_bal_acc 0.7677 | mejor 0.8042 | 1m 36s
+2026-11-28 21:11:09 INFO cci | final s0_f2 | finetune | época 12/30 | loss 0.0633 | val_bal_acc 0.7771 | mejor 0.8042 | 1m 37s
+2026-11-28 21:11:09 INFO cci | final s0_f2 | parada temprana en la época 12
+2026-11-28 21:11:09 INFO cci | final s0_f2 | se restauran los pesos de la época 7 de la fase B
+2026-11-28 21:11:52 INFO cci | final s0_f2 | val balanced_accuracy = 0.8042 (época 7 de la fase B) | entrenamiento 26m 33s -> outputs/runs/cci/final/s0_f2
+2026-11-28 21:12:25 INFO cci | final s0_f3 | Fase A: 5 épocas, backbone congelado
+2026-11-28 21:13:59 INFO cci | final s0_f3 | warmup | época 1/5 | loss 1.5548 | val_bal_acc 0.5258 | mejor 0.5258 | 1m 33s
+2026-11-28 21:15:10 INFO cci | final s0_f3 | warmup | época 2/5 | loss 1.0818 | val_bal_acc 0.5880 | mejor 0.5880 | 1m 11s
+2026-11-28 21:16:21 INFO cci | final s0_f3 | warmup | época 3/5 | loss 0.9609 | val_bal_acc 0.6176 | mejor 0.6176 | 1m 11s
+2026-11-28 21:17:33 INFO cci | final s0_f3 | warmup | época 4/5 | loss 0.8844 | val_bal_acc 0.6201 | mejor 0.6201 | 1m 12s
+2026-11-28 21:18:44 INFO cci | final s0_f3 | warmup | época 5/5 | loss 0.8222 | val_bal_acc 0.6416 | mejor 0.6416 | 1m 11s
+2026-11-28 21:18:44 INFO cci | final s0_f3 | Fase B: hasta 30 épocas, todo descongelado
+2026-11-28 21:21:12 INFO cci | final s0_f3 | finetune | época 1/30 | loss 0.8947 | val_bal_acc 0.6390 | mejor 0.6390 | 2m 28s
+2026-11-28 21:22:48 INFO cci | final s0_f3 | finetune | época 2/30 | loss 0.6067 | val_bal_acc 0.6237 | mejor 0.6390 | 1m 36s
+2026-11-28 21:24:24 INFO cci | final s0_f3 | finetune | época 3/30 | loss 0.4360 | val_bal_acc 0.6619 | mejor 0.6619 | 1m 36s
+2026-11-28 21:26:00 INFO cci | final s0_f3 | finetune | época 4/30 | loss 0.3496 | val_bal_acc 0.6728 | mejor 0.6728 | 1m 36s
+2026-11-28 21:27:36 INFO cci | final s0_f3 | finetune | época 5/30 | loss 0.2534 | val_bal_acc 0.7243 | mejor 0.7243 | 1m 36s
+2026-11-28 21:29:13 INFO cci | final s0_f3 | finetune | época 6/30 | loss 0.2563 | val_bal_acc 0.7258 | mejor 0.7258 | 1m 36s
+2026-11-28 21:30:49 INFO cci | final s0_f3 | finetune | época 7/30 | loss 0.1639 | val_bal_acc 0.6856 | mejor 0.7258 | 1m 36s
+2026-11-28 21:32:25 INFO cci | final s0_f3 | finetune | época 8/30 | loss 0.2280 | val_bal_acc 0.7226 | mejor 0.7258 | 1m 36s
+2026-11-28 21:34:01 INFO cci | final s0_f3 | finetune | época 9/30 | loss 0.1690 | val_bal_acc 0.7207 | mejor 0.7258 | 1m 36s
+2026-11-28 21:35:36 INFO cci | final s0_f3 | finetune | época 10/30 | loss 0.0876 | val_bal_acc 0.7054 | mejor 0.7258 | 1m 36s
+2026-11-28 21:37:12 INFO cci | final s0_f3 | finetune | época 11/30 | loss 0.0773 | val_bal_acc 0.6584 | mejor 0.7258 | 1m 36s
+2026-11-28 21:37:13 INFO cci | final s0_f3 | parada temprana en la época 11
+2026-11-28 21:37:13 INFO cci | final s0_f3 | se restauran los pesos de la época 6 de la fase B
+2026-11-28 21:37:54 INFO cci | final s0_f3 | val balanced_accuracy = 0.7258 (época 6 de la fase B) | entrenamiento 24m 47s -> outputs/runs/cci/final/s0_f3
+2026-11-28 21:38:26 INFO cci | final s0_f4 | Fase A: 5 épocas, backbone congelado
+2026-11-28 21:39:59 INFO cci | final s0_f4 | warmup | época 1/5 | loss 1.5460 | val_bal_acc 0.5661 | mejor 0.5661 | 1m 34s
+2026-11-28 21:41:11 INFO cci | final s0_f4 | warmup | época 2/5 | loss 1.0876 | val_bal_acc 0.6193 | mejor 0.6193 | 1m 11s
+2026-11-28 21:42:22 INFO cci | final s0_f4 | warmup | época 3/5 | loss 0.9825 | val_bal_acc 0.6411 | mejor 0.6411 | 1m 12s
+2026-11-28 21:43:34 INFO cci | final s0_f4 | warmup | época 4/5 | loss 0.8905 | val_bal_acc 0.6453 | mejor 0.6453 | 1m 12s
+2026-11-28 21:44:45 INFO cci | final s0_f4 | warmup | época 5/5 | loss 0.8439 | val_bal_acc 0.6567 | mejor 0.6567 | 1m 11s
+2026-11-28 21:44:45 INFO cci | final s0_f4 | Fase B: hasta 30 épocas, todo descongelado
+2026-11-28 21:47:15 INFO cci | final s0_f4 | finetune | época 1/30 | loss 0.9749 | val_bal_acc 0.6987 | mejor 0.6987 | 2m 30s
+2026-11-28 21:48:52 INFO cci | final s0_f4 | finetune | época 2/30 | loss 0.6081 | val_bal_acc 0.6981 | mejor 0.6987 | 1m 37s
+2026-11-28 21:50:29 INFO cci | final s0_f4 | finetune | época 3/30 | loss 0.4935 | val_bal_acc 0.7673 | mejor 0.7673 | 1m 37s
+2026-11-28 21:52:05 INFO cci | final s0_f4 | finetune | época 4/30 | loss 0.3442 | val_bal_acc 0.7410 | mejor 0.7673 | 1m 36s
+2026-11-28 21:53:41 INFO cci | final s0_f4 | finetune | época 5/30 | loss 0.3101 | val_bal_acc 0.7236 | mejor 0.7673 | 1m 36s
+2026-11-28 21:55:18 INFO cci | final s0_f4 | finetune | época 6/30 | loss 0.3025 | val_bal_acc 0.7342 | mejor 0.7673 | 1m 36s
+2026-11-28 21:56:54 INFO cci | final s0_f4 | finetune | época 7/30 | loss 0.1913 | val_bal_acc 0.7375 | mejor 0.7673 | 1m 36s
+2026-11-28 21:58:30 INFO cci | final s0_f4 | finetune | época 8/30 | loss 0.1540 | val_bal_acc 0.7291 | mejor 0.7673 | 1m 36s
+2026-11-28 21:58:31 INFO cci | final s0_f4 | parada temprana en la época 8
+2026-11-28 21:58:31 INFO cci | final s0_f4 | se restauran los pesos de la época 3 de la fase B
+2026-11-28 21:59:13 INFO cci | final s0_f4 | val balanced_accuracy = 0.7673 (época 3 de la fase B) | entrenamiento 20m 05s -> outputs/runs/cci/final/s0_f4
