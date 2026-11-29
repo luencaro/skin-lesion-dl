@@ -4,9 +4,9 @@
   "seed": 0,
   "val_fold": 3,
   "hyperparameters": {
-    "learning_rate": 0.00020210153187856742,
-    "weight_decay": 7.850698556587388e-06,
-    "dropout": 0.0
+    "learning_rate": 5.508090334498934e-05,
+    "weight_decay": 1.1607855761024274e-05,
+    "dropout": 0.2
   },
   "evaluated_test": true,
   "evaluated_train": true,
@@ -18,19 +18,19 @@
   "epochs": {
     "warmup": 5,
     "finetune_max": 30,
-    "finetune_run": 14,
-    "finetune_best": 9
+    "finetune_run": 12,
+    "finetune_best": 7
   },
-  "best_val_balanced_accuracy_during_training": 0.6635145239861882,
+  "best_val_balanced_accuracy_during_training": 0.7426052579762633,
   "train_time_s": {
-    "warmup": 59.374061528999846,
-    "finetune": 239.25208976700014,
-    "total": 298.626151296
+    "warmup": 380.97881720700025,
+    "finetune": 1226.2738863989998,
+    "total": 1607.252703606
   },
   "inference_s_per_image": {
-    "val": 0.0003693500198019638,
-    "test": 0.0029411621788959282,
-    "train": 0.0008745509649046107
+    "val": 0.0035651896435643427,
+    "test": 0.0036249400538088034,
+    "train": 0.0035650158906363025
   },
   "inference_batch_size": 32,
   "batch_size": 32,
@@ -38,14 +38,14 @@
   "gradient_accumulation_steps": 1,
   "params": {
     "warmup": {
-      "trainable": 11752,
-      "non_trainable": 2257985,
-      "total": 2269737
+      "trainable": 8168,
+      "non_trainable": 85798657,
+      "total": 85806825
     },
     "finetune": {
-      "trainable": 2235624,
-      "non_trainable": 34113,
-      "total": 2269737
+      "trainable": 85806824,
+      "non_trainable": 1,
+      "total": 85806825
     }
   },
   "mixed_precision": true,
@@ -65,5 +65,5 @@
       }
     ]
   },
-  "finished_at": "2026-11-28T10:49:25+00:00"
+  "finished_at": "2026-11-29T00:10:16+00:00"
 }

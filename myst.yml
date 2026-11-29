@@ -34,5 +34,10 @@ project:
     - file: book/20-benchmark-e2.ipynb
     - file: book/21-auditoria-fuga.ipynb
     - file: book/22-reproducibilidad.md
+    - file: book/26-validacion-estadistica.md
+    - file: book/27-evaluacion-ampliada.md
+    - file: book/28-dashboard-despliegue.md
+    - file: book/29-conclusiones.md
+    - file: book/30-reproducibilidad-e3.md
 site:
   template: book-theme

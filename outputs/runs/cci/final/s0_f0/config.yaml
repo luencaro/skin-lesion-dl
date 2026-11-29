@@ -12,7 +12,7 @@ run:
     source: configs/cci.yaml
 model:
   name: cci
-  backbone: mobilenetv2
+  backbone: vit_b16
   variant: full
   weights: imagenet
   input_size: 224
@@ -28,18 +28,20 @@ model:
     - 255.0
   weight_decay_exclude:
   - cci_theta
+  jit_compile: false
   hyperparameters:
-    learning_rate: 0.00020210153187856742
-    weight_decay: 7.850698556587388e-06
-    dropout: 0.0
-  gradcam_layer: out_relu
-  saliency: gradcam
+    learning_rate: 5.508090334498934e-05
+    weight_decay: 1.1607855761024274e-05
+    dropout: 0.2
+  saliency: rollout
+  keras_hub_preset: vit_base_patch16_224_imagenet
 train:
   image_size: 224
   resize_method: bilinear
   resize_antialias: true
   batch_size: 32
   gradient_accumulation_steps: 1
+  jit_compile: auto
   mixed_precision: true
   deterministic: false
   gpu_memory_growth: true

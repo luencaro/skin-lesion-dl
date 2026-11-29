@@ -138,6 +138,7 @@ def measure_model(cfg: dict, model_name: str, accumulation: int | None = None) -
     from src.train import (
         accumulation_steps,
         compile_model,
+        jit_compile_setting,
         configure_runtime,
         load_model_config,
         make_optimizer,
@@ -180,7 +181,8 @@ def measure_model(cfg: dict, model_name: str, accumulation: int | None = None) -
     configure_runtime(cfg)
     model = REGISTRY[model_name](model_cfg, k, 0.0)
     set_backbone_trainable(model, True)
-    compile_model(model, make_optimizer("adamw", 1e-5, 1e-4, tcfg.get("weight_decay_exclude"), accumulation), k)
+    compile_model(model, make_optimizer("adamw", 1e-5, 1e-4, tcfg.get("weight_decay_exclude"), accumulation), k,
+                  jit_compile_setting(tcfg, model_cfg))
     try:
         for _ in range(int(ccfg["warmup"]) * accumulation):  # compilación (XLA si jit_compile="auto") y asignación
             model.train_on_batch(x, y)

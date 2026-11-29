@@ -32,6 +32,7 @@ Por modelo se escribe artifacts/<modelo>/ (configs/export.yaml):
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import logging
 import platform
@@ -147,6 +148,87 @@ def _rename_outputs(proto, names) -> None:
         out.name = new
 
 
+def _erfc_handler(ctx, node, name, args):
+    """Erfc(x) -> 1 − Erf(x): ONNX tiene Erf pero no Erfc. La GELU exacta de TensorFlow se escribe
+    como 0.5 · x · erfc(−x/√2) (ConvNeXt, ViT)."""
+    from tf2onnx import utils
+
+    node.type = "Erf"
+    out = node.output[0]
+    dtype = ctx.get_dtype(out)
+    one = ctx.make_const(utils.make_name(f"{name}_one"), np.array(1, dtype=utils.map_onnx_to_numpy_type(dtype)))
+    sub = ctx.insert_new_node_on_output("Sub", out, name=utils.make_name(f"{name}_one_minus"))
+    ctx.replace_inputs(sub, [one.output[0], out])
+    ctx.set_dtype(sub.output[0], dtype)
+    ctx.copy_shape(out, sub.output[0])
+    return node
+
+
+CUSTOM_OP_HANDLERS = {"Erfc": (_erfc_handler, [])}
+
+
+@contextlib.contextmanager
+def _onnx_tracing(model):
+    """Ajustes que solo duran el trazado del grafo de exportación; el modelo Keras, sus pesos y el
+    preprocesamiento no cambian, y la prueba de ida y vuelta compara con model.predict.
+
+    - Convolución agrupada sin XLA: Keras 3 (backend TensorFlow) ejecuta las convoluciones
+      agrupadas (las depthwise de ConvNeXt, Conv2D con groups = C) dentro de un
+      tf.function(jit_compile=True), que tf2onnx no expande y deja como StatefulPartitionedCall.
+      Se traza la misma tf.nn.convolution sin ese envoltorio; tf2onnx la convierte en Conv con group.
+    - Constantes de Normalization: la capa guarda mean y variance (ImageNet en EfficientNet y
+      ConvNeXt) como tensores eager creados en build; tf.function los captura y tf2onnx los deja
+      como entradas del grafo sin alimentar. Se sustituyen por copias NumPy con la misma forma y
+      tipo, que quedan como constantes (initializers de ONNX)."""
+    import keras
+    import tensorflow as tf
+    from keras.src import backend as kbackend
+    from keras.src.backend.tensorflow import nn as tfnn
+
+    original_conv = tfnn.conv
+
+    def conv(inputs, kernel, strides=1, padding="valid", data_format=None, dilation_rate=1):
+        fmt = tfnn._convert_data_format(kbackend.standardize_data_format(data_format), len(inputs.shape))
+        return tf.nn.convolution(inputs, kernel, strides, padding.upper(), data_format=fmt, dilations=dilation_rate)
+
+    norms = [layer for layer in model._flatten_layers(include_self=False, recursive=True)
+             if isinstance(layer, keras.layers.Normalization) and layer.mean is not None]
+    saved = [(layer, layer.mean, layer.variance) for layer in norms]
+    tfnn.conv = conv
+    try:
+        for layer, mean, variance in saved:
+            layer.mean = np.asarray(keras.ops.convert_to_numpy(mean))
+            layer.variance = np.asarray(keras.ops.convert_to_numpy(variance))
+        yield
+    finally:
+        tfnn.conv = original_conv
+        for layer, mean, variance in saved:
+            layer.mean, layer.variance = mean, variance
+
+
+def _freeze_captured_inputs(proto, concrete_func, keep) -> list[str]:
+    """Convierte en constantes (initializers de ONNX) las entradas del grafo que tf2onnx deja sin
+    alimentar porque vienen de tensores eager capturados por el tf.function, no de variables (p. ej.
+    el tensor de posiciones de la incrustación de posición de ViT en keras_hub). Usa el mismo valor
+    capturado, con su forma y su tipo; el modelo no cambia. Devuelve los nombres congelados."""
+    import tensorflow as tf
+    from onnx import numpy_helper
+
+    n_args = len(tf.nest.flatten(concrete_func.structured_input_signature))
+    values = {ph.name: val for ph, val in zip(concrete_func.inputs[n_args:], concrete_func.captured_inputs)
+              if val.dtype != tf.resource}
+    frozen = []
+    for inp in list(proto.graph.input):
+        if inp.name in keep or inp.name.split(":")[0] in keep:
+            continue
+        if inp.name not in values:
+            raise ValueError(f"Entrada del grafo ONNX sin alimentar y sin valor capturado: {inp.name}")
+        proto.graph.initializer.append(numpy_helper.from_array(np.asarray(values[inp.name].numpy()), inp.name))
+        proto.graph.input.remove(inp)
+        frozen.append(inp.name)
+    return frozen
+
+
 def export_keras_model(model, path: str | Path, opset: int = 17) -> dict:
     """Convierte `model` (estructura de src/models/common.py) a ONNX con tf2onnx. Devuelve
     {"outputs": nombres, "cam": dict | None}."""
@@ -155,7 +237,12 @@ def export_keras_model(model, path: str | Path, opset: int = 17) -> dict:
     serve, names, cam = serving_function(model)
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    proto, _ = tf2onnx.convert.from_function(serve, input_signature=serve.input_signature, opset=int(opset))
+    with _onnx_tracing(model):
+        proto, _ = tf2onnx.convert.from_function(serve, input_signature=serve.input_signature, opset=int(opset),
+                                                 custom_op_handlers=dict(CUSTOM_OP_HANDLERS))
+        frozen = _freeze_captured_inputs(proto, serve.get_concrete_function(), keep={INPUT_NAME})
+    if frozen:
+        log.info(f"{model.name}: {len(frozen)} entradas capturadas convertidas en constantes: {frozen}")
     _rename_outputs(proto, names)
     proto.doc_string = f"skin-lesion-dl {model.name}: entrada image float32 RGB [0, 255]"
     import onnx
@@ -509,8 +596,13 @@ def main(argv=None) -> None:
         e["run"] = [args.seed if args.seed is not None else e["run"][0], args.fold if args.fold is not None else e["run"][1]]
     setup_logging(cfg["paths"]["logs_dir"] / "export.log")
     import keras
+    import tensorflow as tf
 
     keras.mixed_precision.set_global_policy("float32")
+    # Referencia de la prueba de ida y vuelta en float32 de verdad: en GPU Ampere o posteriores,
+    # TensorFlow usa TF32 por defecto en matmul y convoluciones (mantisa de 10 bits), y
+    # model.predict se aleja ~1e-3 de ONNX Runtime en CPU (convnext_tiny: 7e-4 con TF32, 1e-6 sin él).
+    tf.config.experimental.enable_tensor_float_32_execution(False)
     runs = exportable_runs(cfg, ecfg, args.model)
     for m in args.model or []:
         if m not in runs:
