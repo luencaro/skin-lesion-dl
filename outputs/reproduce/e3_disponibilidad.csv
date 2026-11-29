@@ -1,0 +1,14 @@
+modelo (final),previstas,terminadas,pareadas_con_todos
+mobilenetv2,5,5,5
+resnet50,5,5,5
+vgg16,5,5,5
+densenet201,5,5,5
+inceptionv3,5,5,5
+convnext_tiny,5,5,5
+vit_b16,5,5,5
+efficientnetb0,5,5,5
+trivial,5,5,5
+logreg,5,5,5
+cci,5,5,5
+cci_fixed_p,5,5,5
+cci_uniform_weights,5,5,5

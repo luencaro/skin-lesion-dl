@@ -1,0 +1,7 @@
+condicion,texto
+R1,"**R1 (novedad).** Se sustenta en la búsqueda del capítulo 23 (una cadena en Scopus y GitHub, con el alcance reducido que ese capítulo declara); estas cifras no la modifican."
+R2,"**R2 (sustento formal e implementación propia).** Invarianza demostrada en el capítulo 24. Pruebas de `tests/test_original_model.py` en `outputs/tests/junit.xml` (fecha del archivo: 2026-11-29): 41 de 41 aprobadas. Verificación numérica (sección 4.1): discrepancia máxima con la capa de 7.48e-04, frente a un mínimo de 3.15e-01 sin la capa."
+R3,"**R3 (superioridad).** No cumplida: 2 de 10 contrastes son «superior y relevante» (trivial, logreg). Decisiones: no concluyente: 8; superior y relevante: 2. La diferencia media es negativa frente a mobilenetv2, resnet50, vgg16, densenet201, inceptionv3, convnext_tiny, vit_b16, efficientnetb0. IC de la diferencia completamente por debajo de 0 (cci es inferior) frente a densenet201, vit_b16. La diferencia mínima detectable supera δ = 0.02 en 9 de 10 contrastes, y la potencia conjunta aproximada es 7.0e-07."
+H2,**H2 (brecha entre fuentes).** Reducción respecto de vit_b16: +0.0671 (IC 95 % [-0.0059; 0.1498]); no se cumple.
+H3,"**H3 (no inferioridad frente a vit_b16).** Diferencia -0.0423, IC 1 − 2α del TOST [-0.0598; -0.0247]: no se demuestra la no inferioridad con δ = 0.02 (IC de la diferencia completamente por debajo de 0: cci es inferior)."
+P1,"**Predicción 1 (ganancia por canal en [0,5; 2] con recorte).** Caída de BA: cci +0.0545 y vit_b16 +0.1942; predicciones que cambian: cci 0.090 y vit_b16 0.270."
