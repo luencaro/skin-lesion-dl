@@ -105,7 +105,7 @@ El cálculo supone que la GPU trabaja a su potencia nominal durante todo el entr
 
 ## Datos y código
 
-- **Archivo citable:** [DOI 10.5281/zenodo.24664240](https://doi.org/10.5281/zenodo.24664240). El depósito conserva la versión publicada; las correcciones posteriores de documentación no modifican sus archivos.
+- **Archivo citable:** [DOI 10.5281/zenodo.24667778](https://doi.org/10.5281/zenodo.24667778). Corresponde a la release [v0.3.1](https://github.com/luencaro/skin-lesion-dl/releases/tag/v0.3.1), con el cierre documental del E3. La versión anterior v0.3.0 se conserva en [su depósito](https://doi.org/10.5281/zenodo.24664240). Los cambios posteriores a una publicación no modifican sus archivos archivados.
 - **Dashboard:** [Cromia](https://skin-lesion-dashboard.onrender.com).
 
 - **Código:** [github.com/luencaro/skin-lesion-dl](https://github.com/luencaro/skin-lesion-dl/), con la licencia de `LICENSE` y la cita en `CITATION.cff`. El protocolo está congelado en el tag `e3-protocolo` y el estándar en `e3-estandar`.

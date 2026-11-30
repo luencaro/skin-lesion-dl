@@ -1,6 +1,6 @@
 # Cromia: dashboard del proyecto
 
-[Acceso público](https://skin-lesion-dashboard.onrender.com) · [Archivo del software en Zenodo](https://doi.org/10.5281/zenodo.24664240).
+[Acceso público](https://skin-lesion-dashboard.onrender.com) · [Archivo del software en Zenodo](https://doi.org/10.5281/zenodo.24667778).
 
 Aplicación Dash + Plotly + una hoja CSS (`assets/cromia.css`), sin frameworks JS adicionales. Solo
 lee `dashboard/data/`, que genera el pipeline; no importa TensorFlow ni `src/`.

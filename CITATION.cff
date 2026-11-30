@@ -6,8 +6,8 @@ authors:
   - family-names: Cabarcas
     given-names: Luis
     affiliation: Universidad del Norte
-version: 0.3.0
-doi: 10.5281/zenodo.24664240
+version: 0.3.1
+doi: 10.5281/zenodo.24667778
 license: MIT
 repository-code: "https://github.com/luencaro/skin-lesion-dl"
 abstract: >-

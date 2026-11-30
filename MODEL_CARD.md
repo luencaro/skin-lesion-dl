@@ -18,7 +18,7 @@ Las cifras corresponden a las corridas definitivas del E3; fuentes: `outputs/ben
   en el capítulo 24; verificación numérica en `tests/` y en el capítulo 25).
 - **Implementación:** `src/original_model.py` (TensorFlow 2.20 / Keras 3); exportado a ONNX
   (`src/export.py`) para la inferencia en CPU.
-- **Versión y fecha:** Software 0.3.0 (`CITATION.cff`); exportación ONNX de `s0_f0` el 29/11/2026.
+- **Versión y fecha:** Software 0.3.1 (`CITATION.cff`; actualización documental); exportación ONNX de `s0_f0` el 29/11/2026.
 - **Autor:** Luis Cabarcas, Universidad del Norte. Licencia del código: MIT.
 
 ## Uso previsto

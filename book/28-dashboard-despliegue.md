@@ -103,4 +103,4 @@ La prueba de humo completa del servicio público aún no tiene un registro versi
 
 ## URL pública
 
-El dashboard Cromia está desplegado en [https://skin-lesion-dashboard.onrender.com](https://skin-lesion-dashboard.onrender.com). El archivo citable del proyecto está disponible en [Zenodo](https://doi.org/10.5281/zenodo.24664240).
+El dashboard Cromia está desplegado en [https://skin-lesion-dashboard.onrender.com](https://skin-lesion-dashboard.onrender.com). El archivo citable del proyecto está disponible en [Zenodo](https://doi.org/10.5281/zenodo.24667778).

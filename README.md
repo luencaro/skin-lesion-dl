@@ -1,8 +1,8 @@
 # skin-lesion-dl
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24664240.svg)](https://doi.org/10.5281/zenodo.24664240)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24667778.svg)](https://doi.org/10.5281/zenodo.24667778)
 
-[Dashboard público (Cromia)](https://skin-lesion-dashboard.onrender.com) · [Archivo del software en Zenodo](https://doi.org/10.5281/zenodo.24664240)
+[Dashboard público (Cromia)](https://skin-lesion-dashboard.onrender.com) · [Archivo del software en Zenodo](https://doi.org/10.5281/zenodo.24667778)
 
 Clasificación de imágenes dermatoscópicas del conjunto HAM10000 con TensorFlow/Keras.
 El proyecto compara ocho arquitecturas preentrenadas y dos baselines con una partición agrupada
@@ -327,4 +327,4 @@ lee `dashboard/data/`, y su lógica está dividida en `dashboard/pages/` (interf
 
 El código se distribuye bajo la licencia MIT (`LICENSE`). Los datos de HAM10000 tienen su propia
 licencia, CC BY-NC 4.0, y no se incluyen en el repositorio (`DATA_STATEMENT.md`). Para citar el
-repositorio, ver `CITATION.cff` y el registro [Zenodo](https://doi.org/10.5281/zenodo.24664240). Los cambios posteriores a la publicación no alteran el archivo ya depositado.
+repositorio, ver `CITATION.cff` y el registro [Zenodo](https://doi.org/10.5281/zenodo.24667778). Los cambios posteriores a la publicación no alteran el archivo ya depositado.

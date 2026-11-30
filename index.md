@@ -10,7 +10,7 @@ Este proyecto tiene como propósito proponer una arquitectura de aprendizaje pro
 
 El Entregable 3 incorpora una capa de constancia de color invariante (CCI) con ViT-B/16. En HAM10000, CCI no supera al backbone ni a los modelos profundos del benchmark en exactitud balanceada; sí reduce la degradación ante ganancias de canal en un análisis exploratorio. Los resultados y sus limitaciones se detallan en los capítulos finales.
 
-**Recursos:** [Repositorio](https://github.com/luencaro/skin-lesion-dl) · [Dashboard Cromia](https://skin-lesion-dashboard.onrender.com) · [DOI 10.5281/zenodo.24664240](https://doi.org/10.5281/zenodo.24664240).
+**Recursos:** [Repositorio](https://github.com/luencaro/skin-lesion-dl) · [Dashboard Cromia](https://skin-lesion-dashboard.onrender.com) · [DOI 10.5281/zenodo.24667778](https://doi.org/10.5281/zenodo.24667778).
 
 ## Contenido
 
