@@ -146,11 +146,25 @@ Los estados y la mayoría de los ítems son los del capítulo 22. Aquí se indic
 | Pruebas unitarias | cumple | `outputs/tests/junit.xml` |
 | Regeneración de las tablas del Entregable 3 con código | cumple | notebook 25, sección 10 |
 | Tiempo de cómputo y energía | cumple | [](#tbl-e3-computo) y ecuación {eq}`energia` |
-| Reproducción independiente | pendiente | sección siguiente |
+| Reproducción independiente | parcial, satisfactoria para análisis | seis tablas regeneradas en CPU; acta firmada, sección siguiente |
 
 ## Reproducción independiente
 
-No se dispone de un informe de reproducción independiente ni de una discrepancia máxima medida por un tercero; este requisito permanece pendiente.
+El 29/11/2026, José Manuel Menco Galván (científico de datos), ajeno al diseño y desarrollo, verificó el commit `6875531b786ebcb4c8ecdd7336ce65582758f4b5` en Windows 11, Python 3.11.5 y CPU. El intento de `uv sync --frozen` falló por incompatibilidad de un paquete CUDA y la descarga alternativa por conectividad; se utilizaron NumPy 2.2.4, pandas 2.2.3, SciPy 1.15.2 y scikit-learn 1.6.1 con adaptador de importaciones, sin modificar el código original ni el lockfile.
+
+| Tabla | Valores comparados | Discrepancia absoluta máxima |
+|---|---:|---:|
+| Tabla maestra E2 y E3 (143 filas; 13 modelos, 65 corridas) | 741 | 3,553e-15 |
+| Tabla principal larga E2 | 570 | 3,553e-15 |
+| Contrastes RQ1 | 130 | 3,331e-16 |
+| Contrastes RQ2 | 208 | 2,000e-16 |
+| Friedman | 9 | 6,617e-24 |
+| Temperatura | 180 | 1,535e-12 |
+| Total | 1.838 | 1,535e-12 |
+
+Coincidieron claves, columnas, rótulos y valores ausentes; todas las discrepancias quedaron por debajo de la tolerancia absoluta 1e-8 (relativa cero). El [acta independiente](anexo-reproduccion-independiente.md) registra el concepto satisfactorio y el entorno. Los registros y CSV originales fueron entregados por el evaluador en un ZIP de evidencias; se conserva el documento firmado por separado.
+
+Esta es una reproducción **parcial del análisis**, no una reproducción completa del entrenamiento, inferencia o del contenedor exigido por el E3. No demuestra reproducibilidad de las 65 corridas desde cero, ni verifica todas las tablas específicas de E3.
 
 ## Trazabilidad de correcciones del Entregable 2
 

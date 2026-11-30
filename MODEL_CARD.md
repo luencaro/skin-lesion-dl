@@ -88,7 +88,8 @@ Veredicto del diseño (criterio del capítulo 24): no se confirma la hipótesis 
   sin registro del fototipo.
 - El 47 % de las etiquetas no tiene confirmación histopatológica.
 - Clases minoritarias pequeñas (df: 115 imágenes; vasc: 142), con estimaciones de sensibilidad inestables.
-- La búsqueda de novedad es limitada (una cadena en Scopus y GitHub; capítulo 23).
+- La búsqueda de novedad se amplió a seis cadenas en Scopus, arXiv y PubMed, revisión de código y snowballing dirigido de cinco semillas. No es exhaustiva; el concepto independiente es no concluyente (capítulo 23).
+- Reproducción independiente parcial de seis tablas a partir de resultados guardados (1.838 valores; discrepancia máxima 1,535e-12); no se reentrenó ni se reprodujo el entorno Docker.
 - Sin validación externa; ablación parcial (solo `cci_fixed_p` y `cci_uniform_weights` entrenadas); cinco corridas y sin ajuste propio.
 - CCI no está disponible para inferencia en vivo: el ONNX ocupa 327,6 MB y supera el límite de 95 MB. El dashboard muestra resultados precalculados.
 

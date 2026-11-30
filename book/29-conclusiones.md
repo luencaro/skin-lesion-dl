@@ -20,9 +20,9 @@ La lectura conjunta es que la hipótesis del mecanismo no se confirma en HAM1000
 
 ## Veredicto
 
-El veredicto que sigue es el que genera el notebook 25 a partir de las tablas (`outputs/reproduce/e3_veredicto.csv`).
+El veredicto experimental se genera en el notebook 25 (`outputs/reproduce/e3_veredicto.csv`); la valoración de R1 se actualiza con la evidencia bibliográfica posterior sin alterar los resultados experimentales.
 
-- **R1, novedad: se sostiene, con alcance limitado.** La búsqueda del [capítulo 23](23-novedad.md) no encontró una capa de constancia de color aprendida de extremo a extremo con la pérdida de clasificación e invariante por construcción a las ganancias de canal. La búsqueda se limitó a una cadena en Scopus y a GitHub, alcance menor que el exigido, y queda pendiente la verificación por un tercero. Los resultados no modifican esta condición.
+- **R1, novedad: evidencia favorable acotada; no confirmada de manera concluyente.** El [capítulo 23](23-novedad.md) registra seis cadenas en Scopus, arXiv y PubMed, revisión de código y [snowballing dirigido](snowballing-cci.md). No se identificó una formulación equivalente en las fuentes examinadas. El orden de Minkowski aprendible y la ponderación por confianza tienen antecedentes; la contribución candidata es conservar la invarianza al aprender los pesos desde una representación invariante y optimizar la capa con la pérdida de clasificación. El [concepto independiente](anexo-verificacion-novedad.md) es no concluyente y la ejecución independiente de C4 no está acreditada por captura. R1 queda sujeto a valoración del docente.
 - **R2, sustento formal e implementación propia: cumplida.** La invarianza está demostrada en el capítulo 24, y la capa es una implementación propia en Keras (`src/original_model.py`). Las 41 pruebas de `tests/test_original_model.py` están aprobadas (`outputs/tests/junit.xml`, 2026-11-29). En la verificación numérica, la discrepancia máxima es de $7{,}48 \times 10^{-4}$ con la capa, frente a un mínimo de 0,315 sin ella, en la ejecución guardada; la cifra varía entre ejecuciones por el no determinismo de la GPU.
 - **R3, superioridad: no cumplida.** Solo 2 de los 10 contrastes son «superior y relevante», los de los baselines trivial y regresión logística; los otros 8 son «no concluyente» ([](#tbl-r3-efectos)). La diferencia media frente a los 8 modelos del benchmark es negativa, y frente a DenseNet-201 y ViT-B/16 el IC 95 % de la diferencia queda entero por debajo de 0, es decir, cci es inferior. La DMD supera $\delta$ en 9 de 10 contrastes, y la potencia conjunta aproximada es $7{,}0 \times 10^{-7}$ ([](#tbl-potencia)). Aunque el diseño tenía poca potencia (desviación D3), la no superioridad no se debe a ella, porque las diferencias tienen el signo contrario al de la hipótesis.
 
@@ -48,6 +48,9 @@ El veredicto que sigue es el que genera el notebook 25 a partir de las tablas (`
 - **Robustez e interpretabilidad en una sola corrida** (`s0_f0`), sin dispersión.
 - **Sin inferencia en vivo para el modelo original.** El ONNX de cci ocupa 327,6 MB y supera el límite de 95 MB del despliegue, así que el dashboard muestra sus resultados precalculados ([capítulo 28](28-dashboard-despliegue.md)).
 
+- **Revisión bibliográfica no exhaustiva.** Tres bases y seis cadenas, con cribado desigual, búsqueda por citaciones dirigida y concepto externo no concluyente.
+- **Reproducción independiente parcial.** Se regeneraron seis tablas en CPU a partir de las corridas guardadas (1.838 valores; discrepancia máxima 1,535 × 10⁻¹², tolerancia absoluta 10⁻⁸); no se reprodujo el entrenamiento ni el entorno fijado en Docker ([anexo](anexo-reproduccion-independiente.md)).
+
 ## Riesgos
 
 - **Uso clínico indebido.** Es un modelo de investigación, con exactitud balanceada de 0,63 en test. No es un dispositivo médico, y el dashboard lo advierte ([`MODEL_CARD.md`](../MODEL_CARD.md), «Usos no recomendados»).
@@ -67,6 +70,6 @@ El veredicto que sigue es el que genera el notebook 25 a partir de las tablas (`
 
 ## Declaración de uso de herramientas de IA
 
-En este proyecto se utilizaron asistentes de IA generativa (Claude, de Anthropic) para apoyo en programación, redacción y revisión. Todas las decisiones de diseño, el protocolo experimental y la interpretación de los resultados son responsabilidad del autor, que revisó y verificó todo el contenido generado.
+En este proyecto se utilizaron asistentes de IA generativa: Claude (Anthropic) para apoyo en programación, redacción y revisión, y ChatGPT (OpenAI) para revisión metodológica, planificación y apoyo documental, formulación de consultas bibliográficas, búsqueda por citaciones y comparación de antecedentes, preparación de formatos de verificación y actualización de documentación. La asistencia no constituye autoría ni sustituye las búsquedas y valoraciones independientes del evaluador. Las decisiones de diseño, el protocolo, la interpretación y la revisión final son responsabilidad del autor.
 
 Luis Cabarcas, \<29/11/2026>
