@@ -39,5 +39,8 @@ project:
     - file: book/28-dashboard-despliegue.md
     - file: book/29-conclusiones.md
     - file: book/30-reproducibilidad-e3.md
+    - file: book/snowballing-cci.md
+    - file: book/anexo-verificacion-novedad.md
+    - file: book/anexo-reproduccion-independiente.md
 site:
   template: book-theme

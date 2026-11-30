@@ -1,0 +1,7 @@
+archivo,filas,valores_comparados,discrepancia_abs_maxima,coincide
+tabla_maestra_regenerada.csv,143,741,3.5527136788e-15,true
+e2_tabla_principal_larga.csv,110,570,3.5527136788e-15,true
+e2_rq1_contrastes.csv,5,130,3.33066907388e-16,true
+e2_rq2_contrastes.csv,8,208,2.00035300824e-16,true
+e2_global_friedman.csv,2,9,6.61744490042e-24,true
+e2_temperatura.csv,10,180,1.53521639845e-12,true
